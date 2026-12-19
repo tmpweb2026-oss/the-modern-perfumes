@@ -5,11 +5,11 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-20 right-5 z-[9999] flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/25 transition-all duration-300 hover:scale-110 hover:bg-[#20BA5A] sm:bottom-20 sm:right-7"
+      className="fixed bottom-3 right-5 z-[2147483647] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/25 transition-all duration-300 hover:scale-110 hover:bg-[#20BA5A] sm:bottom-3 sm:right-7"
     >
       <svg
         viewBox="0 0 24 24"
-        className="h-[27px] w-[27px]"
+        className="h-[31px] w-[31px]"
         fill="currentColor"
         xmlns="http://www.w3.org/2000/svg"
       >
