@@ -1,11 +1,11 @@
-﻿export default function FloatingWhatsApp() {
+export default function FloatingWhatsApp() {
   return (
     <a
       href="https://wa.me/923361110247?text=Hello%20The%20Modern%20Perfumes"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-6 right-5 z-[9999] flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/25 transition-all duration-300 hover:scale-110 hover:bg-[#20BA5A] sm:bottom-7 sm:right-7"
+      className="fixed bottom-20 right-5 z-[9999] flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/25 transition-all duration-300 hover:scale-110 hover:bg-[#20BA5A] sm:bottom-20 sm:right-7"
     >
       <svg
         viewBox="0 0 24 24"
