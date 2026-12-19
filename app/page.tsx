@@ -342,7 +342,7 @@ return (
         return (
           <section
             key={category.slug}
-            className="mx-auto max-w-[1400px] border-b border-gray-200 bg-white px-3 py-12 sm:px-6 sm:py-16 md:px-10 lg:px-0"
+            className="mx-auto max-w-[1400px] border-b border-gray-200 bg-white px-3 py-12 sm:px-6 sm:py-16 md:px-10 lg:px-6"
 
           >
             <div className="mx-auto mb-8 max-w-4xl text-center">
@@ -383,7 +383,7 @@ return (
 
       {/* FEATURED CREATIONS */}
       <section id="featured" className="border-b border-gray-200 bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-6 md:px-10 lg:px-0">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-6 md:px-10 lg:px-6">
           <div className="mb-8 text-center">
             <div>
               <p className="inline-block rounded-full bg-[#071B3A] px-3 py-1 text-[9px] font-medium uppercase tracking-[0.2em] leading-[1.6] text-white">
@@ -423,7 +423,7 @@ return (
 
       {/* BEST SELLERS */}
       <section className="border-b border-gray-200 bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-6 md:px-10 lg:px-0">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-6 md:px-10 lg:px-6">
         <div className="mb-8 text-center">
           <p className="inline-block rounded-full bg-[#071B3A] px-3 py-1 text-[9px] font-medium uppercase tracking-[0.2em] leading-[1.6] text-white">
             STORE FAVORITES
