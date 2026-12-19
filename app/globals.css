@@ -1,8 +1,14 @@
+﻿
 @import "tailwindcss";
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #071b3a;
+  --navy: #071b3a;
+  --navy-light: #102c50;
+  --accent: #D8A73B;
+  --light-bg: #f4f6f9;
+  --muted: #64748b;
 }
 
 @theme inline {
@@ -12,11 +18,12 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -24,3 +31,41 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+/* Golden Website Scrollbar */
+* {
+  scrollbar-color: #C6A15B #F1F1F1;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #F1F1F1;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #C6A15B !important;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #A87916 !important;
+}
+
