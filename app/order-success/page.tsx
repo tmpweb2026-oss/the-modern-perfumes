@@ -37,7 +37,7 @@ async function OrderSuccessContent({
 
         <p className="mt-3 text-sm leading-6 text-gray-500">
           {orderNumber
-            ? "Your order request has been received successfully. Our team will contact you on WhatsApp to confirm product availability and delivery charges. After confirmation, advance bank transfer is required before dispatch. Advance Bank Transfer is not available."
+            ? "Your order request has been received successfully. Our team will contact you on WhatsApp to confirm product availability and delivery charges. After confirmation, advance bank transfer is required before dispatch."
             : "We could not find a valid order number in this link. If you have placed an order, please contact our team."}
         </p>
 

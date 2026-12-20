@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 export const metadata = {
   title: "Frequently Asked Questions | The Modern Perfumes",
@@ -115,7 +115,7 @@ export default function FAQPage() {
               Still have questions? We&apos;re here to help.
             </h2>
             <a
-              href="https://wa.me/923322510815"
+              href="https://wa.me/923361110247"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-block text-[14px] font-bold text-[#D8A73B] transition hover:underline"

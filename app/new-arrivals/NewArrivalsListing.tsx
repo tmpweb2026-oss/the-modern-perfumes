@@ -43,12 +43,14 @@ export default function NewArrivalsListing() {
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
 
     const timer = setTimeout(async () => {
       setLoading(true);
+      setError("");
 
       try {
         const params = new URLSearchParams({
@@ -89,6 +91,8 @@ export default function NewArrivalsListing() {
       } catch (error) {
         if (error instanceof Error && error.name !== "AbortError") {
           console.error("New Arrivals loading error:", error);
+          setError("Unable to load new arrivals. Please try again.");
+          setProducts([]);
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -259,6 +263,10 @@ export default function NewArrivalsListing() {
         {loading ? (
           <div className="py-16 text-center text-sm text-gray-500">
             Loading new arrivals...
+          </div>
+        ) : error ? (
+          <div className="border border-dashed border-red-200 py-16 text-center">
+            <p className="text-sm text-red-600">{error}</p>
           </div>
         ) : visibleProducts.length > 0 ? (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">

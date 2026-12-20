@@ -1,4 +1,5 @@
 "use client";
+import { Fragment } from "react";
 
 import { useEffect, useState } from "react";
 import { useCart } from "../../components/CartProvider";
@@ -46,39 +47,45 @@ type ProductData = {
   brand?: string;
   type?: string;
   gender?: string;
+  genderOther?: string;
   manufacturer?: string;
   stock?: number;
 };
 
 
 function parseFragranceProfile(value?: string) {
+  if (!value?.trim()) return [];
+
+  const normalized = value
+    .replace(/\r/g, "")
+    .replace(/^[ \t]*#{1,6}[ \t]*/gm, "")
+    .replace(/\*\*/g, "")
+    .replace(/[ \t]+Main Accords\s*:?/i, "\nMain Accords:\n");
+
+  const accordMatch = normalized.match(/(?:^|\n)\s*Main Accords\s*:\s*([\s\S]*)$/i);
+
   const sections: { label: string; content: string }[] = [];
-  if (!value?.trim()) return sections;
+  const introduction = accordMatch
+    ? normalized.slice(0, accordMatch.index).trim()
+    : normalized.trim();
 
-  const regex = /(?:^|\r?\n)\s*(Fragrance Introduction|Top Notes|Middle Notes|Base Notes|Main Accords)\s*:?[ \t]*/gi;
-  const matches = [...value.matchAll(regex)];
-
-  if (!matches.length) {
-    return [{ label: "Fragrance Introduction", content: value.trim() }];
+  if (introduction) {
+    sections.push({
+      label: "Fragrance Introduction",
+      content: introduction.replace(/[ \t]{2,}/g, " ").replace(/\n+/g, " ").trim()
+    });
   }
 
-  matches.forEach((match, index) => {
-    const start = match.index! + match[0].length;
-    const end = index + 1 < matches.length ? matches[index + 1].index! : value.length;
-    const sectionContent = value.slice(start, end).trim();
-
-    if (sectionContent) {
-      const heading = match[1].toLowerCase();
-      const label =
-        heading === "top notes" ? "Top Notes" :
-        heading === "middle notes" ? "Middle Notes" :
-        heading === "base notes" ? "Base Notes" :
-        heading === "main accords" ? "Main Accords" :
-        "Fragrance Introduction";
-
-      sections.push({ label, content: sectionContent });
-    }
-  });
+  if (accordMatch?.[1]?.trim()) {
+    sections.push({
+      label: "Main Accords",
+      content: accordMatch[1]
+        .split(/[\n,;]+/)
+        .map(item => item.trim())
+        .filter(Boolean)
+        .join("\n")
+    });
+  }
 
   return sections;
 }
@@ -89,7 +96,10 @@ type DescriptionBlock = {
 };
 
 function parseProductDescription(value?: string): DescriptionBlock[] {
-  const content = (value || "").trim();
+  const content = (value || "")
+    .replace(/\\\s*\r?\n/g, "\n")
+    .trim();
+
   if (!content) {
     return [{ type: "note", text: "Explore this fragrance at The Modern Perfumes." }];
   }
@@ -97,33 +107,62 @@ function parseProductDescription(value?: string): DescriptionBlock[] {
   const blocks: DescriptionBlock[] = [];
   const chunks = content.split(/\n\s*\n/).map(part => part.trim()).filter(Boolean);
   let firstParagraph = true;
+  let wholesaleSection = false;
 
   for (const chunk of chunks) {
     const lines = chunk.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     if (!lines.length) continue;
 
-    if (/\b(wholesale|bulk order|bulk quantity|minimum order|MOQ|wholesale price|bulk pricing)\b/i.test(chunk)) {
-      blocks.push({ type: "wholesale", text: chunk });
+    if (wholesaleSection) {
+      const lastBlock = blocks[blocks.length - 1];
+      if (lastBlock?.type === "wholesale") lastBlock.text = (lastBlock.text || "") + "\n" + lines.join("\n");
       continue;
     }
+    const cleanFirst = lines[0].replace(/^#{1,3}\s*/, "").replace(/:$/, "").trim();
+    const isMarkdownHeading = /^#{1,3}\s+/.test(lines[0]);
+    const isWholesaleHeading = /^(Wholesale Information|Commercial Wholesale Specifications)$/i.test(cleanFirst);
+    const isOlfactoryHeading = /^(Olfactory Architecture and Scent Progression|Formulation Guidelines and Perfumery Dilution|Thermal Stability & Performance)$/i.test(cleanFirst);
+    const isColonHeading = /^.{2,70}:$/.test(lines[0]);
+    const isPlainHeading =
+      lines.length === 1 &&
+      cleanFirst.length <= 70 &&
+      !/[.!?]$/.test(cleanFirst) &&
+      /^[A-Z0-9]/.test(cleanFirst) &&
+      cleanFirst.split(/\s+/).length <= 10;
 
-    const headingMatch = lines[0].match(/^(?:#{1,3}\s*)?(.{2,70}?):$/);
+    if (isMarkdownHeading || isColonHeading || isPlainHeading || isOlfactoryHeading || isWholesaleHeading) {
+      const heading = cleanFirst;
+      firstParagraph = false;
+      wholesaleSection = /wholesale information|commercial wholesale specifications/i.test(heading);
 
-    if (headingMatch) {
-      blocks.push({ type: "heading", text: headingMatch[1].replace(/^#+\s*/, "") });
+      if (wholesaleSection) {
+        blocks.push({ type: "wholesale", text: heading });
+      } else {
+        blocks.push({ type: "heading", text: heading });
+      }
+
       const remaining = lines.slice(1);
-      const bullets = remaining.filter(line => /^[-*?]\s+/.test(line));
+      if (wholesaleSection && remaining.length) {
+        const lastBlock = blocks[blocks.length - 1];
+        lastBlock.text = (lastBlock.text || "") + "\n" + remaining.join("\n");
+        continue;
+      }
+      if (remaining.length) {
+        const items = remaining.map(line => line.replace(/^[-*â€¢]\s+/, ""));
+        const shouldBeList =
+          items.every(line => /^[-*â€¢]\s+/.test(remaining[items.indexOf(line)]) || /^[^:]{2,70}:\s*\S/.test(line));
 
-      if (bullets.length && bullets.length === remaining.length) {
-        blocks.push({ type: "list", items: bullets.map(line => line.replace(/^[-*?]\s+/, "")) });
-      } else if (remaining.length) {
-        blocks.push({ type: "paragraph", text: remaining.join("\n") });
+        if (shouldBeList) {
+          blocks.push({ type: "list", items });
+        } else {
+          blocks.push({ type: "paragraph", text: remaining.join("\n") });
+        }
       }
       continue;
     }
 
-    const bulletLines = lines.filter(line => /^[-*?]\s+/.test(line));
-    const otherLines = lines.filter(line => !/^[-*?]\s+/.test(line));
+    const bulletLines = lines.filter(line => /^[-*â€¢]\s+/.test(line));
+    const otherLines = lines.filter(line => !/^[-*â€¢]\s+/.test(line));
 
     if (bulletLines.length) {
       if (otherLines.length) {
@@ -133,26 +172,30 @@ function parseProductDescription(value?: string): DescriptionBlock[] {
         });
         firstParagraph = false;
       }
-      blocks.push({ type: "list", items: bulletLines.map(line => line.replace(/^[-*?]\s+/, "")) });
+
+      blocks.push({
+        type: "list",
+        items: bulletLines.map(line => line.replace(/^[-*â€¢]\s+/, ""))
+      });
       continue;
     }
 
-    const text = lines.join("\n");
-    const isHeading = lines.length === 1 &&
-      (/^#{1,3}\s+/.test(text) || (/^[A-Z0-9 &/-]{3,55}$/.test(text) && !/[.!?]/.test(text)));
+    const allAreLabelValues = lines.every(line => /^[^:]{2,70}:\s*\S/.test(line));
 
-    if (isHeading) {
-      blocks.push({ type: "heading", text: text.replace(/^#{1,3}\s*/, "") });
+    if (allAreLabelValues) {
+      blocks.push({ type: "list", items: lines });
       continue;
     }
 
-    blocks.push({ type: firstParagraph ? "note" : "paragraph", text });
+    blocks.push({
+      type: firstParagraph ? "note" : "paragraph",
+      text: lines.join("\n")
+    });
     firstParagraph = false;
   }
 
   return blocks;
 }
-
 type ProductReview = {
   _id: string;
   customerName: string;
@@ -177,13 +220,21 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
   const [reviewLoading, setReviewLoading] = useState(false);
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
   const [reviewMessage, setReviewMessage] = useState("");
-  const fragranceProfileText = product.fragranceProfile || [
+  const fragranceProfileBase = product.fragranceProfile || [
     product.fragranceIntroduction ? "Fragrance Introduction:\n" + product.fragranceIntroduction : "",
     product.topNotes ? "Top Notes:\n" + product.topNotes : "",
     product.middleNotes ? "Middle Notes:\n" + product.middleNotes : "",
     product.baseNotes ? "Base Notes:\n" + product.baseNotes : ""
   ].filter(Boolean).join("\n\n");
+
+  const fragranceProfileText = [
+    fragranceProfileBase,
+    product.mainAccords?.length && !/\bMain Accords\b/i.test(fragranceProfileBase)
+      ? "Main Accords:\n" + product.mainAccords.join(", ")
+      : ""
+  ].filter(Boolean).join("\n\n");
   const fragranceSections = parseFragranceProfile(fragranceProfileText);
+  console.log('FRAGRANCE DEBUG:', { fragranceProfileText, fragranceSections });
 
 
   useEffect(() => {
@@ -393,7 +444,7 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
                 </span>
               )}
               <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#D8A73B] px-2 py-1.5 whitespace-nowrap text-center text-[11px] font-bold text-white">
-                {(product.gender || "unisex") === "men" ? "Men" : (product.gender || "unisex") === "women" ? "Women" : "Both"}
+                {product.genderOther?.trim() || ((product.gender || "unisex").toLowerCase() === "men" ? "Men" : (product.gender || "unisex").toLowerCase() === "women" ? "Women" : (product.gender || "unisex").toLowerCase() === "other" ? "Other" : "Unisex")}
               </span>
             </div>
 
@@ -425,7 +476,7 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
 
             <div className="mt-3">
               
-              <p className="whitespace-pre-line text-[13px] leading-5 text-gray-600">
+              <p className="whitespace-pre-line text-[13px] leading-5 text-black">
                 {product.description || "Discover this fragrance from The Modern Perfumes. Select your preferred size to place an order."}
               </p>
             </div>
@@ -578,80 +629,142 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
 
           <div className="mx-auto max-w-4xl py-8">
             {activeTab === "description" && (
-              <div className="mx-auto max-w-3xl space-y-5">
-                <div className="space-y-5">
-                  {parseProductDescription(product.longDescription || product.description).map((block, index) => {
-                    if (block.type === "note") {
-                      return (
-                        <div key={index} className="space-y-5">
-                          <div className="rounded-r-lg border-l-4 border-[#071B3A] bg-[#071B3A]/[0.045] px-5 py-4">
-                            <p className="whitespace-pre-line text-sm leading-6 text-gray-700">{block.text}</p>
-                          </div>
-                          <h2 className="text-lg font-semibold text-[#071B3A]">
-                            About {product.name}
-                          </h2>
-                        </div>
-                      );
-                    }
+              <div className="mx-auto max-w-3xl space-y-4">
+                {parseProductDescription(product.longDescription || product.description).map((block, index) => {
+                  if (block.type === "note") {
+                    return (
+                      <div key={index} className="rounded-sm border-l-4 border-[#071B3A] bg-[#F8F7F3] px-5 py-4 sm:px-6">
+                        <p className="whitespace-pre-line text-[14px] leading-6 text-gray-700">
+                          {block.text?.split(/(French Designer Impression|Acteur by Azzaro|Kaawa|100% pure form|fine fragrance blenders, attar houses, and luxury perfume brands)/gi).map((part, i) =>
+                            /^(French Designer Impression|Acteur by Azzaro|Kaawa|100% pure form|fine fragrance blenders, attar houses, and luxury perfume brands)$/i.test(part)
+                              ? <strong key={i} className="font-bold text-black">{part}</strong>
+                              : part
+                          )}
+                        </p>
+                      </div>
+                    );
+                  }
 
-                    if (block.type === "heading") {
-                      return (
-                        <h3 key={index} className="pt-2 text-base font-semibold text-[#071B3A]">
-                          {block.text}
-                        </h3>
-                      );
-                    }
+                  if (block.type === "heading") {
+                    return (
+                      <h3 key={index} className="mb-1.5 text-[22px] font-bold text-[#071B3A]">
+                        {block.text}
+                      </h3>
+                    );
+                  }
 
-                    if (block.type === "list") {
-                      return (
-                        <ul key={index} className="space-y-2 pl-1">
-                          {block.items?.map((item, itemIndex) => (
-                            <li key={itemIndex} className="flex gap-3 text-sm leading-6 text-gray-600">
-                              <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#071B3A]" />
-                              <span>{item}</span>
+                  if (block.type === "list") {
+                    const isDilutionList = block.items?.some(item =>
+                      /Extrait de Parfum Formulation/i.test(item)
+                    );
+                    return (
+                      <div key={index} className="space-y-2">
+  {isDilutionList && (
+    <h3 className="mb-1.5 text-[22px] font-bold text-[#071B3A]">
+      Concentration & Blending Applications
+    </h3>
+  )}
+  <ul className="space-y-1 pl-1">
+                        {block.items?.map((item, itemIndex) => {
+                          const cleanItem = item.replace(/\*\*/g, "");
+                          const colonIndex = cleanItem.indexOf(":");
+                          const hasLabel = colonIndex > 1 && colonIndex <= 70;
+
+                          return (
+                            <li key={itemIndex} className="flex gap-2.5 text-[14px] leading-5 text-gray-700">
+                              <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#071B3A]" />
+                              <span>
+                                {hasLabel ? (
+                                  <>
+                                    <strong className="font-semibold text-[#071B3A]">
+                                      {cleanItem.slice(0, colonIndex + 1)}
+                                    </strong>
+                                    {cleanItem.slice(colonIndex + 1)}
+                                  </>
+                                ) : cleanItem}
+                              </span>
                             </li>
-                          ))}
-                        </ul>
-                      );
-                    }
-
-                    if (block.type === "wholesale") {
-                      return (
-                        <div key={index} className="rounded-xl border border-[#071B3A]/15 bg-[#F5F7FA] p-5">
-                          <h3 className="mb-3 text-sm font-bold tracking-wide text-[#071B3A]">
-                            WHOLESALE INFORMATION
-                          </h3>
-                          <p className="whitespace-pre-line text-sm leading-6 text-gray-700">{block.text}</p>
+                          );
+                        })}
+                      </ul>
                         </div>
-                      );
-                    }
+                    );
+                  }
+
+                  if (block.type === "wholesale") {
+                    const lines = (block.text || "").split(/\r?\n/).filter(Boolean);
+                    const title = lines[0];
+                    const supplyIndex = lines.findIndex(line =>
+                      line.startsWith("Wholesale Supply from The Modern Perfumes")
+                    );
+                    const specs = lines.slice(1, supplyIndex === -1 ? undefined : supplyIndex);
+                    const supplyTitle = supplyIndex >= 0 ? lines[supplyIndex] : "";
+                    const supplyText = supplyIndex >= 0 ? lines.slice(supplyIndex + 1).join(" ") : "";
 
                     return (
-                      <p key={index} className="whitespace-pre-line text-sm leading-6 text-gray-600">
-                        {block.text}
-                      </p>
-                    );
-                  })}
-                
-                </div>
+                      <Fragment key={index}>
+                      <div className="rounded-md border border-gray-200 bg-white p-5 sm:p-6">
+                        <h3 className="mb-3 text-[22px] font-bold text-[#071B3A]">{title}</h3>
+                        <ul className="space-y-2">
+                          {specs.map((item, itemIndex) => {
+                            const colonIndex = item.indexOf(":");
+                            return (
+                              <li key={itemIndex} className="flex gap-2.5 text-[14px] leading-6 text-gray-700">
+                                <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#071B3A]" />
+                                <span>
+                                  {colonIndex > 0 ? (
+                                    <>
+                                      <strong className="font-semibold text-black">{item.slice(0, colonIndex + 1)}</strong>
+                                      {item.slice(colonIndex + 1)}
+                                    </>
+                                  ) : item}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        {supplyTitle && (
+                          <div className="mt-4 border-t border-gray-100 pt-3">
+                            <h4 className="mb-1.5 text-[16px] font-bold text-[#071B3A]">{supplyTitle}</h4>
+                            <p className="text-[14px] leading-6 text-gray-700">{supplyText}</p>
+                          </div>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                        <div className="min-h-[145px] rounded-lg border border-gray-200 bg-[#FAFBFC] p-4">
+                          <h3 className="mb-2 text-[15px] font-bold text-black">Quick Measurement & Bulk Guide</h3>
+                          <p className="mb-3 text-[13px] leading-5 text-black">
+                            1 Tola equals approx. 12ml (~11–12 grams). Need 500g, 1 KG, or wholesale bottles?
+                          </p>
+                          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-semibold text-black">
+                            <a href="/contact" className="underline underline-offset-2">Wholesale Partner</a>
+                            <a href="/blog/difference-between-attar-and-perfume" className="underline underline-offset-2">Measurement Guide</a>
+                          </div>
+                        </div>
 
-                {(product.manufacturer || product.category) && (
-                  <div className="mt-6 rounded-lg border border-gray-200 bg-[#FAFBFC] p-4">
-                    {product.manufacturer && (
-                      <p className="text-sm text-gray-600">
-                        <strong className="text-[#071B3A]">Manufacturer:</strong> {product.manufacturer}
-                      </p>
-                    )}
-                    {product.category && (
-                      <p className="mt-2 text-sm text-gray-600">
-                        <strong className="text-[#071B3A]">Category:</strong> {product.category === "other" ? "Other" : product.category}
-                      </p>
-                    )}
-                  </div>
-                )}
+                        <div className="min-h-[145px] rounded-lg border border-gray-200 bg-[#FAFBFC] p-4">
+                          <h3 className="mb-2 text-[15px] font-bold text-black">Need Scent Recommendations?</h3>
+                          <p className="mb-3 text-[13px] leading-5 text-black">
+                            Not sure if this profile fits your occasion or climate? Explore these fragrance resources.
+                          </p>
+                          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-semibold text-black">
+                            <a href="/products" className="underline underline-offset-2">Explore All Products</a>
+                            <a href="/fragrance-directory" className="underline underline-offset-2">Complete A–Z Directory</a>
+                          </div>
+                        </div>
+                      </div>
+                      </Fragment>
+                    );
+                  }
+
+                  return (
+                    <p key={index} className="whitespace-pre-line text-[14px] leading-6 text-gray-700">
+                      {block.text}
+                    </p>
+                  );
+                })}
               </div>
             )}
-
             {activeTab === "delivery" && (
               <div className="mx-auto grid max-w-3xl grid-cols-1 gap-3 text-[10px] leading-5 text-gray-600 md:grid-cols-2">
                 <div className="min-h-[145px] rounded-lg border border-gray-200 bg-[#FAFBFC] p-4">
@@ -661,9 +774,9 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
                       <circle cx="7.5" cy="18" r="2" />
                       <circle cx="17.5" cy="18" r="2" />
                     </svg>
-                    <h2 className="text-[10px] font-semibold tracking-wide text-[#071B3A]">NATIONWIDE SHIPPING</h2>
+                    <h2 className="text-[11px] font-semibold tracking-wide text-[#071B3A]">NATIONWIDE SHIPPING</h2>
                   </div>
-                  <ul className="list-disc space-y-1 pl-5">
+                  <ul className="list-disc space-y-1 pl-5 text-[15px]">
                     <li><strong>Rawalpindi:</strong> Express delivery within 24-48 hours.</li>
                     <li><strong>Nationwide (Pakistan):</strong> 3-5 working days after advance payment confirmation.</li>
                     <li>Real-time WhatsApp parcel tracking updates.</li>
@@ -676,9 +789,9 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
                       <path strokeLinecap="round" strokeLinejoin="round" d="m9 12 2 2 4-4" />
                     </svg>
-                    <h2 className="text-[10px] font-semibold tracking-wide text-[#071B3A]">AUTHENTICITY & GUARANTEE</h2>
+                    <h2 className="text-[11px] font-semibold tracking-wide text-[#071B3A]">AUTHENTICITY & GUARANTEE</h2>
                   </div>
-                  <ul className="space-y-1">
+                  <ul className="space-y-1 text-[15px]">
                     <li>100% pure concentrated perfume oils and artisanal attars.</li>
                     <li>Non-alcoholic, skin-friendly long-lasting formulations.</li>
                     <li>Hassle-free exchange policy if damaged in transit.</li>
@@ -687,20 +800,53 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
               </div>
             )}
             {activeTab === "fragrance" && (
-              <div className="mx-auto max-w-3xl space-y-5">
-                {fragranceSections.length > 0 ? (
-                  fragranceSections.map((section, index) => (
-                    <div key={`${section.label}-${index}`}>
-                      <h3 className="mb-2 text-sm font-semibold text-[#071B3A]">{section.label}</h3>
-                      <p className="whitespace-pre-line text-xs leading-6 text-gray-600">{section.content}</p>
-                    </div>
-                  ))
-                ) : (
-                  <p className="py-5 text-center text-xs text-gray-500">Fragrance profile has not been added yet.</p>
-                )}
+  <div className="mx-auto max-w-3xl space-y-5">
+    {fragranceSections.length > 0 ? (
+      [...fragranceSections]
+        .sort((a, b) => {
+          const order = (label: string) =>
+            label === "Fragrance Introduction" ? 0 :
+            label === "Main Accords" ? 1 : 2;
+          return order(a.label) - order(b.label);
+        })
+        .map((section, index) => (
+          <div key={`${section.label}-${index}`}>
+            {section.label === "Fragrance Introduction" ? (
+              <>
+                <h3 className="mb-3 text-2xl font-bold text-[#071B3A]">Fragrance Introduction</h3>
+                <p className="text-[14px] leading-5 text-gray-600">
+                  {section.content.replace(/\s*\n\s*/g, " ").trim()}
+                </p>
+              </>
+            ) : section.label === "Main Accords" ? (
+              <>
+                <h3 className="mb-3 text-2xl font-bold text-[#071B3A]">Main Accords</h3>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {section.content.split(/[,;\n]+/).map((accord, accordIndex) => {
+                    const name = accord.trim();
+                    if (!name) return null;
+                    return (
+                      <span key={accordIndex} className="flex min-h-16 items-center justify-center rounded-md border border-gray-300 bg-gray-100 px-3 py-4 text-sm font-medium text-black shadow-sm">
+                        {name.charAt(0).toUpperCase() + name.slice(1)}
+                      </span>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <div className="rounded-md border border-gray-200 bg-white p-4 shadow-sm">
+                <h3 className="mb-2 text-lg font-bold text-[#071B3A]">{section.label}</h3>
+                <p className="text-[14px] leading-6 text-black">{section.content}</p>
               </div>
             )}
-            {activeTab === "reviews" && (
+          </div>
+        ))
+    ) : (
+      <p className="py-5 text-center text-xs text-gray-500">Fragrance profile has not been added yet.</p>
+    )}
+  </div>
+)}
+              {activeTab === "reviews" && (
               <div className="mx-auto max-w-3xl">
                 <div className="mb-6">
                   {reviewLoading ? (
@@ -737,7 +883,7 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
                           <p className="mb-1 text-xs font-semibold text-[#071B3A]">
                             {item.customerName}
                           </p>
-                          <p className="whitespace-pre-wrap text-xs leading-6 text-gray-600">
+                          <p className="whitespace-pre-wrap text-xs leading-6 text-black">
                             {item.review}
                           </p>
                         </div>
@@ -842,10 +988,10 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
         <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
           <hr className="mx-auto mb-10 max-w-4xl border-gray-200" />
           <div className="mb-7 text-center">
-            <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#071B3A]">
+            <p className="inline-flex items-center rounded-full bg-[#071B3A] px-5 py-2 text-[9px] font-bold uppercase tracking-[0.15em] text-white">
               Complementary Fragrances
             </p>
-            <h2 className="mt-2 text-[22px] font-bold text-[#071B3A]">
+            <h2 className="mt-2 text-[30px] font-bold text-[#071B3A]">
               You May Also Like
             </h2>
           </div>
@@ -863,7 +1009,6 @@ export default function ProductDetail({ product, relatedProducts = [] }: { produ
     </main>
   );
 }
-
 
 
 

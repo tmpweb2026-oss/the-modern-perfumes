@@ -1,4 +1,4 @@
-﻿import { connection } from "next/server";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/mongodb";
 import Product from "@/lib/models/Product";
@@ -28,25 +28,23 @@ export default async function BrandPage({
     value.toLowerCase().replace(/[^a-z0-9]/g, "");
 
   const logoAliases: Record<string, string> = {
-    ahmadalmaghribi: "Ahmed al Maghribi.jpg",
-    alhermain: "Al Haramain.jpg",
-    christiandior: "Dior.jpg",
-    davidbackham: "David Beckham.png",
+    ahmedalmaghribi: "Ahmed al Maghribi.jpg",
+    alharamainperfumes: "Al Haramain.jpg",
+    dior: "Dior.jpg",
     diptyque: "Diptqyue.jpg",
-    frankoliver: "Franck Olivier.png",
-    geofferybeene: "Geoffrey Beene.jpg",
-    guerlian: "Guerlain.jpg",
-    killian: "Kilian.jpg",
-    latafa: "Lattafa.jpg",
-    maisonfranciskurkdijian: "Maison Francis Kurkdjian.jpg",
-    marcantoinebarrois: "Marc Antoine Barrois.jpg",
-    mercedez: "Mercedes Benz.jpg",
-    narsicorodriguez: "Narciso Rodriguez.jpg",
-    pacorabanne: "Rabanne.jpg",
-    parfumdemarly: "Parums de Marly.jpg",
-    thespritofdubai: "The Spirit of Dubai.jpg",
-    thierrymugler: "Mugler.jpg",
-    victouriassacrett: "Victoria's Secret.jpg",
+    frankolivier: "Franck Olivier.png",
+    geoffreybeene: "Geoffrey Beene.jpg",
+    guerlain: "Guerlain.jpg",
+    kilian: "Kilian.jpg",
+    lattafapefumes: "Lattafa.jpg",
+    lattafaperfumes: "Lattafa.jpg",
+    maisonfranciskurkdjianmfk: "Maison Francis Kurkdjian.jpg",
+    marcantoinebarroismab: "Marc Antoine Barrois.jpg",
+    mugler: "Mugler.jpg",
+    narcisorodriguez: "Narciso Rodriguez.jpg",
+    parfumsdemarlypdm: "Parums de Marly.jpg",
+    rabanne: "Rabanne.jpg",
+    victoriassecret: "Victoria's Secret.jpg",
   };
 
   const brandKey = normalizeBrand(brandName);

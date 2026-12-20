@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 function makeSlug(title: string) {
   const slugs: Record<string, string> = {
@@ -52,6 +52,13 @@ const blogSections = [
       "Top Fragrance Notes and What They Mean",
       "Difference Between Attar and Perfume",
       "Understanding Perfume Concentrations",
+    ],
+  },
+  {
+    title: "The Modern Perfumes",
+    articles: [
+      "The Modern Perfumes – Our Fragrance Story",
+      "How to Choose the Right Fragrance",
     ],
   },
 ];

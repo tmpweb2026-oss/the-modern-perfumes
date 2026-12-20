@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { MapPin, Clock, ExternalLink } from "lucide-react";
 
 export const metadata = {
@@ -100,7 +100,7 @@ export default function StorePage() {
               <div className="mt-4 flex items-center justify-between gap-4 border-b border-[#E5E5E5] pb-3">
                 <span className="text-[13px] text-[#555555]">Timing</span>
                 <span className="text-[14px] font-semibold text-[#071B3A]">
-                  9:00 AM - 6:00 PM
+                  Mon-Sat | 9:00 AM - 6:00 PM
                 </span>
               </div>
             </div>

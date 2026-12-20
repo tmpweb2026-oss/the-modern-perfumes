@@ -344,21 +344,19 @@ export default function CartPage() {
 
               <div className="mt-4 space-y-2.5 border-t border-gray-100 pt-4">
                 <div className="flex items-center gap-2 text-xs text-gray-600">
-                  <span className="text-[#A9823F]">✓</span>
+                  <span className="text-[#A9823F]">&#10003;</span>
                   Safe & Secure Order Processing
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-600">
-                  <span className="text-[#A9823F]">✓</span>
+                  <span className="text-[#A9823F]">&#10003;</span>
                   Fast Courier Dispatch with Tracking
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-600">
-                  <span className="text-[#A9823F]">✓</span>
+                  <span className="text-[#A9823F]">&#10003;</span>
                   <span>
                     Protected by 7-Day{" "}
                     <Link
-                      href="https://premiumperfumestore.com/refund-policy"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="/refund-policy"
                       className="text-xs font-semibold text-[#071B3A] underline underline-offset-2 hover:text-[#A9823F]"
                     >
                       Refund & Exchange Policy

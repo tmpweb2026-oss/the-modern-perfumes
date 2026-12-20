@@ -1,10 +1,9 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import {
   Search,
-  Trash2,
   Package,
   MessageCircle,
   CheckCircle2,
@@ -41,8 +40,6 @@ export default function TrackOrderPage() {
   const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [deleting, setDeleting] = useState(false);
-  const [message, setMessage] = useState("");
 
   const trackOrder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -73,44 +70,6 @@ export default function TrackOrderPage() {
   };
 
 
-  const deleteOrder = async () => {
-    if (!order) return;
-
-    const confirmed = window.confirm(
-      `Are you sure you want to permanently delete order ${order.orderNumber}? This action cannot be undone.`
-    );
-
-    if (!confirmed) return;
-
-    setDeleting(true);
-    setError("");
-    setMessage("");
-
-    try {
-      const response = await fetch("/api/track-order", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderNumber, phone }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to delete your order.");
-      }
-
-      setOrder(null);
-      setOrderNumber("");
-      setPhone("");
-      setMessage("Your order has been deleted successfully.");
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Unable to delete your order."
-      );
-    } finally {
-      setDeleting(false);
-    }
-  };
   const statusIndex = order
     ? steps.findIndex((step) => step.label === (
         order.status === "Pending" ? "Order Received" :
@@ -178,7 +137,7 @@ export default function TrackOrderPage() {
 
             <div className="mb-4">
               <label htmlFor="phone" className="mb-1.5 block text-[10px] font-semibold text-[#333333]">
-                Phone Number (required unless using your private tracking link)
+                Phone Number
               </label>
               <div className="relative">
                 <Phone size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -209,12 +168,6 @@ export default function TrackOrderPage() {
               {loading ? "Checking Order..." : "Track Order Now"}
             </button>
           </form>
-
-          {message && (
-            <p className="mt-4 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-[11px] text-green-700">
-              {message}
-            </p>
-          )}
           {order && (
             <section className="mt-5 rounded-[7px] border border-[#E5E5E5] bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-gray-100 pb-4">
@@ -281,16 +234,6 @@ export default function TrackOrderPage() {
                   ))}
                 </div>
               </div>
-
-              <button
-                type="button"
-                onClick={deleteOrder}
-                disabled={deleting}
-                className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-red-200 bg-red-50 text-[10px] font-bold uppercase tracking-wide text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <Trash2 size={14} />
-                {deleting ? "Deleting Order..." : "Delete This Order"}
-              </button>
               <p className="mt-5 text-[9px] text-gray-400">
                 Last updated: {formatDate(order.updatedAt)}
               </p>
@@ -321,7 +264,7 @@ export default function TrackOrderPage() {
             </ul>
 
             <a
-              href="https://wa.me/923322510815?text=Hello!%20I%20need%20help%20finding%20my%20order%20details.%20My%20phone%20number%20is%3A%20"
+              href="https://wa.me/923361110247?text=Hello!%20I%20need%20help%20finding%20my%20order%20details.%20My%20phone%20number%20is%3A%20"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 text-[10px] font-semibold text-[#071B3A] transition hover:text-[#102c50]"

@@ -1,56 +1,56 @@
-﻿import BlogGuideLayout from "../components/BlogGuideLayout";
+import BlogGuideLayout from "../components/BlogGuideLayout";
 
 export const metadata = {
-  title: "Why Is Bottle Gali Famous for Perfumes? A Karachi Fragrance Guide",
-  description: "Explore why Bottle Gali in Karachi is associated with the perfume trade, fragrance oils, attars and the city's fragrance-shopping culture.",
+  title: "The Modern Perfumes – Our Fragrance Story | Rawalpindi",
+  description: "Discover The Modern Perfumes in Rawalpindi, our fragrance collection, French designer impressions and oriental perfume oils.",
 };
 
 export default function Page() {
   return (
     <BlogGuideLayout
-      category="Fragrance & Shopping Guide"
-      title="Why Is Bottle Gali Famous for Perfumes?"
-      subtitle="Discover the fragrance-shopping culture associated with Bottle Gali and its place in Karachi's perfume trade."
-      readTime="6 min read"
-      intro="Bottle Gali is a well-known name associated with Karachi's fragrance and perfume-oil trade. For fragrance enthusiasts, the area represents a traditional shopping experience where perfume oils, attars, fragrance materials and related products are part of the local marketplace."
+      category="About The Modern Perfumes"
+      title="The Modern Perfumes – Our Fragrance Story"
+      subtitle="A fragrance destination in Rawalpindi for discovering distinctive scents and exploring different fragrance styles."
+      readTime="5 min read"
+      intro="The Modern Perfumes is a fragrance destination based in Sadiqabad, Rawalpindi, Pakistan. We bring together a collection of French designer-inspired fragrances and oriental perfume oils for customers who enjoy exploring different scent profiles, fragrance styles and compositions."
       sections={[
         {
-          heading: "A Recognised Name in Karachi's Fragrance Trade",
+          heading: "Your Fragrance Destination in Rawalpindi",
           paragraphs: [
-            "Karachi has a long-standing culture of traditional markets and specialist shopping areas. Bottle Gali is associated with the perfume trade and is recognised by shoppers looking for fragrance-related products.",
-            "Its reputation is connected with the wider marketplace culture of Karachi, where specialist traders and retailers serve customers interested in different types of scents and perfume products."
+            "Located at Shop #5, Ground Floor, Muhammadi Plaza, Service Road, Transformer Chowk, Sadiqabad, Rawalpindi, The Modern Perfumes welcomes fragrance enthusiasts looking to explore a variety of scents.",
+            "Our aim is to make fragrance discovery easier by offering different fragrance styles and product options in one place."
           ]
         },
         {
-          heading: "A Variety of Fragrance Products",
+          heading: "Explore French Designer Impressions",
           paragraphs: [
-            "Fragrance shopping can involve many different formats, including concentrated perfume oils, attars, spray perfumes and fragrance ingredients. Customers may explore fresh, floral, woody, musky, spicy and amber-inspired scent profiles.",
-            "Product selection and availability can vary between individual sellers. Customers should always check the product details, packaging, supplier information and terms before making a purchase."
+            "Discover fragrance impressions inspired by popular designer scent profiles. From fresh and citrus-inspired compositions to woody, musky, spicy and warm fragrances, there are different styles to explore.",
+            "These are designer-inspired fragrance impressions and should not be confused with original products from the designer brands."
           ]
         },
         {
-          heading: "Why Fragrance Enthusiasts Visit Specialist Markets",
+          heading: "Discover Oriental Perfume Oils",
           paragraphs: [
-            "Specialist markets give shoppers an opportunity to compare different products and discuss fragrance preferences with retailers. This can be useful for people who want to explore scent families or learn about different fragrance formats.",
-            "As with any marketplace, it is sensible to compare prices, ask questions about the product and understand exactly what is being sold. A designer-inspired fragrance description should not be confused with an original designer-branded product."
+            "Oriental perfume oils offer another way to experience fragrance. Explore rich, warm and distinctive scent profiles featuring notes such as oud, amber, musk, woods, spices and florals.",
+            "Whether you prefer something subtle or a more expressive scent, exploring different fragrance profiles can help you find a style that suits your preferences."
           ]
         },
         {
-          heading: "What to Consider When Buying Fragrance Oils",
+          heading: "Fragrance Options for Different Preferences",
           paragraphs: [
-            "Ask about the fragrance profile, supplier details, available sizes and storage recommendations. If performance is important to you, remember that longevity can vary according to formulation, skin chemistry, application and environmental conditions.",
-            "Check the bottle carefully and purchase from a seller who communicates product details clearly. Keep your receipt or order information in case you need assistance after purchase."
+            "Every fragrance has its own character. Some people enjoy fresh and clean scents, while others prefer sweet, floral, woody, spicy or oriental compositions.",
+            "Our collection includes different fragrance options and sizes, allowing customers to explore scents according to their preferences and requirements."
           ]
         },
         {
-          heading: "The Connection Between Traditional Attar and Modern Perfumery",
+          heading: "Visit The Modern Perfumes",
           paragraphs: [
-            "Traditional attars and modern fragrance compositions are both part of the wider fragrance world. They offer different formats and experiences, from concentrated oils applied in small amounts to spray perfumes designed for convenient application.",
-            "Exploring both can help shoppers understand the variety available in the fragrance market and discover styles that suit their personal preferences."
+            "You can visit our shop at Muhammadi Plaza, Service Road, Transformer Chowk, Sadiqabad, Rawalpindi, from Monday to Saturday, 11:00 AM to 9:00 PM.",
+            "You can also explore our products online and contact our team through WhatsApp for product availability and order assistance."
           ]
         }
       ]}
-      conclusion="Bottle Gali is part of Karachi's recognised fragrance-shopping culture. Whether you are exploring attars, perfume oils or modern fragrance styles, take time to compare products, ask questions and choose based on clear product information."
+      conclusion="At The Modern Perfumes, fragrance discovery is about finding scent profiles that match your taste and preferences. Explore our collection online or visit our Rawalpindi shop to discover your next fragrance."
     />
   );
 }

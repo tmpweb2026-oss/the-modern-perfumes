@@ -1,4 +1,4 @@
-﻿
+
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
     template: "%s | The Modern Perfumes",
   },
   description:
-    "Discover premium perfumes and fragrances at The Modern Perfumes.",
+    "Explore designer fragrances and oriental perfume oils at The Modern Perfumes, Rawalpindi, Pakistan.",
   keywords: [
     "The Modern Perfumes",
-    "Premium Perfumes",
+    "The Modern Perfumes Pakistan",
     "Fragrances",
     "Perfume Store Pakistan",
   ],

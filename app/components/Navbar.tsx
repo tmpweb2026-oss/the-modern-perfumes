@@ -84,6 +84,7 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchProducts, setSearchProducts] = useState<SearchProduct[]>([]);
@@ -152,6 +153,7 @@ export default function Navbar() {
 
   const closeMenu = () => {
     setMenuOpen(false);
+    setServicesOpen(false);
     setProductsOpen(false);
   };
 
@@ -192,6 +194,36 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <nav className="hidden min-w-0 flex-1 items-center justify-center gap-6 lg:flex xl:gap-8">
+            <div className="group relative shrink-0">
+              <button
+                type="button"
+                className={`flex items-center gap-1.5 whitespace-nowrap pb-2 text-[14px] font-bold transition hover:text-[#D8A73B] ${
+                  pathname.startsWith("/private-label") || pathname.startsWith("/red-label")
+                    ? "text-[#D8A73B]"
+                    : "text-[#D1D5DB]"
+                }`}
+              >
+                Services
+                <ChevronDown size={13} strokeWidth={1.7} />
+              </button>
+              <div className="invisible absolute left-0 top-full z-50 w-[220px] pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100">
+                <div className="rounded-xl bg-white px-4 py-3 shadow-[0_8px_25px_rgba(0,0,0,0.22)]">
+                  <div className="mb-3 flex items-center justify-between gap-2 border-b border-black pb-2">
+                    <span className="text-[14px] font-bold text-[#071B3A]">
+                      Services
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-4 py-1">
+                    <Link href="/contact" className="text-[12px] font-medium text-[#071B3A] transition hover:text-black">
+                      Private Label
+                    </Link>
+                    <Link href="/contact" className="text-[12px] font-medium text-[#071B3A] transition hover:text-black">
+                      Red Label
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div className="group relative shrink-0">
               <Link
                 href="/products"
@@ -402,6 +434,48 @@ export default function Navbar() {
           <div className="flex-1 overflow-y-auto px-4">
             <div className="border-b border-white/10">
               <div className="flex items-center justify-between">
+                <span className="py-4 text-[14px] font-bold text-white">
+                  Services
+                </span>
+
+                <button
+                  onClick={() => setServicesOpen(!servicesOpen)}
+                  aria-label="Toggle services"
+                  className="p-2 text-white"
+                >
+                  <ChevronDown
+                    size={18}
+                    className={`transition-transform duration-200 ${
+                      servicesOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {servicesOpen && (
+                <div className="mx-auto mb-4 w-[calc(100%-12px)] max-w-[324px] rounded-xl bg-white px-4 py-[18px] shadow-[0_8px_25px_rgba(0,0,0,0.28)]">
+                  <div className="mb-5 flex items-center justify-between gap-2 border-b border-black pb-3">
+                    <span className="text-[12px] font-bold tracking-[0.5px] text-[#071B3A]">
+                      EXPLORE OUR SERVICES
+                    </span>
+                    <span className="shrink-0 rounded-full bg-[#071B3A]/[0.07] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide text-[#071B3A]">
+                      Services
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col gap-5">
+                    <Link href="/contact" onClick={closeMenu} className="text-[13px] font-medium text-black transition-colors duration-150 hover:text-gray-700">
+                      Private Label
+                    </Link>
+                    <Link href="/contact" onClick={closeMenu} className="text-[13px] font-medium text-black transition-colors duration-150 hover:text-gray-700">
+                      Red Label
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="border-b border-white/10">
+              <div className="flex items-center justify-between">
                 <Link
                   href="/products"
                   onClick={closeMenu}
@@ -433,7 +507,7 @@ export default function Navbar() {
                       onClick={closeMenu}
                       className="text-[12px] font-bold tracking-[0.5px] text-[#071B3A] transition hover:text-black"
                     >
-                      EXPLORE ALL PRODUCTS â†’
+                      EXPLORE ALL PRODUCTS
                     </Link>
 
                     <span className="shrink-0 rounded-full bg-[#071B3A]/[0.07] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide text-[#071B3A]">

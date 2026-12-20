@@ -64,23 +64,13 @@ export default function Footer() {
               Transformer Chowk, Sadiqabad, Rawalpindi
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#B8C3D1] lg:text-[15px]">
-              <a
-                href="https://www.tiktok.com/@premiumperfumestore"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkStyle}
+            <div className="mt-5">
+              <Link
+                href="/quick-access"
+                className="inline-flex items-center justify-center rounded-md border border-[#D8A73B] bg-[#D8A73B] px-8 py-3 text-[12px] font-bold tracking-[0.12em] text-[#071B3A] transition-colors hover:bg-[#C49A32] hover:border-[#C49A32]"
               >
-                TikTok
-              </a>
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkStyle}
-              >
-                WhatsApp
-              </a>
+                QUICK ACCESS
+              </Link>
             </div>
           </div>
 
@@ -108,7 +98,7 @@ export default function Footer() {
               <li><Link className={linkStyle} href="/authenticity-quality">Authenticity Guarantee</Link></li>
               <li><Link className={linkStyle} href="/delivery-information">Delivery Information</Link></li>
               <li><Link className={linkStyle} href="/refund-policy">Refund & Exchange Policy</Link></li>
-              <li><Link className={linkStyle} href="/blog/why-bottle-gali-is-famous-for-perfumes">Bottle Gali Heritage</Link></li>
+              <li><Link className={linkStyle} href="/blog/why-bottle-gali-is-famous-for-perfumes">The Modern Perfumes Story</Link></li>
             </ul>
           </div>
 
@@ -117,7 +107,7 @@ export default function Footer() {
             <ul className="space-y-1.5 text-[11px] lg:text-[12px] text-[#B8C3D1]">
               <li><Link className={linkStyle} href="/blog/difference-between-attar-and-perfume">Attar vs Perfume Guide</Link></li>
               <li><Link className={linkStyle} href="/blog/top-fragrance-notes-and-what-they-mean">Fragrance Notes Guide</Link></li>
-              <li><Link className={linkStyle} href="/blog/why-bottle-gali-is-famous-for-perfumes">Why Bottle Gali?</Link></li>
+              <li><Link className={linkStyle} href="/blog/perfume-buying-guide">Perfume Buying Guide</Link></li>
               <li><Link className={linkStyle} href="/blog/how-to-apply-perfume-properly">How to Apply Perfume</Link></li>
               <li><Link className={linkStyle} href="/brands">Shop by Brand</Link></li>
             </ul>

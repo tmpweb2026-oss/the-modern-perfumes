@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 
 export const metadata = {
@@ -124,7 +124,7 @@ export default function ContactPage() {
             <div className="flex flex-1 items-center justify-between gap-3 border-b border-[#E5E5E5] py-2">
               <span className="text-[14px] text-[#555555]">Timing</span>
               <span className="text-[14px] font-semibold text-[#202020]">
-                9:00 AM - 6:00 PM
+                Mon-Sat | 9:00 AM - 6:00 PM
               </span>
             </div>
 

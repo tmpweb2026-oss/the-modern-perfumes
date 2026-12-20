@@ -97,8 +97,8 @@ const GUIDES = [
     href: "/blog/how-to-apply-perfume-properly",
   },
   {
-    title: "Why Bottle Gali is Famous for Perfumes",
-    description: "Explore the history of Karachi's famous perfume market.",
+    title: "The Modern Perfumes – Our Fragrance Story",
+    description: "Discover The Modern Perfumes, our fragrance collection and Rawalpindi shop.",
     href: "/blog/why-bottle-gali-is-famous-for-perfumes",
   },
 ];
@@ -604,7 +604,7 @@ return (
               Experience and sample <strong className="font-semibold text-white">2000+ authentic perfume oils</strong> and pure attars in person at <strong className="font-semibold text-white">The Modern Perfumes</strong> in Sadiqabad, Rawalpindi.
             </p>
             <p className="mt-[14px] flex flex-wrap items-center gap-x-2 text-xs leading-5 text-gray-300">
-              <span className="text-[#D8A73B]">•</span>{"  "}Open Mon–Sat (11:00 AM – 9:00 PM){"  "} <span className="text-[#D8A73B]">•</span> The Modern Perfumes Rawalpindi
+                <span className="text-[#D8A73B]">&bull;</span>{"  "}Open Mon&ndash;Sat (9:00 AM &ndash; 6:00 PM){"  "} <span className="text-[#D8A73B]">&bull;</span> The Modern Perfumes Rawalpindi
             </p>
 
             <div className="mt-7 space-y-4 text-sm text-white">
@@ -621,7 +621,7 @@ return (
                 Store Location & Directions <ArrowRight size={14} />
               </a>
               <a
-                href="https://wa.me/923322510815"
+                href="https://wa.me/923361110247"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-white transition-colors duration-200 hover:bg-[#071B3A] hover:text-white"
@@ -636,7 +636,7 @@ return (
               <p className="inline-block rounded-full bg-[#071B3A] px-3 py-1 text-[9px] font-medium uppercase tracking-[0.2em] text-white">
                 PERFUME EDUCATION
               </p>
-              <a href="https://premiumperfumestore.com/blog" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#071B3A]">
+              <a href="/blog" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#071B3A]">
                 All Guides <ArrowRight size={12} />
               </a>
             </div>

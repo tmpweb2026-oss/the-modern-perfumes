@@ -163,7 +163,7 @@ export async function POST(request: Request) {
 
         const gender = ["men", "women", "unisex"].includes(normalizedGender) ? normalizedGender : "other";
 
-        const genderOther = gender === "other" && normalizedGender !== "other" ? genderRaw : "";
+        const genderOther = typeof item?.genderOther === "string" ? item.genderOther.trim() : (gender === "other" && normalizedGender !== "other" ? genderRaw : "");
 
         if (!name || name.length > 150) {
           throw new Error("Product name is required and must be under 150 characters.");

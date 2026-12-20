@@ -38,62 +38,31 @@ export default async function BrandsPage() {
   const normalizeBrand = (value: string) =>
     value.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-  const brandCorrections: Record<string, string> = {
-    alhermain: "Al Haramain",
-    guerlian: "Guerlain",
-    davidbackham: "David Beckham",
-    geofferybeene: "Geoffrey Beene",
-    mercedez: "Mercedes-Benz",
-    narsicorodriguez: "Narciso Rodriguez",
-    thespritofdubai: "The Spirit of Dubai",
-    victouriassacrett: "Victoria's Secret",
-    maisonfranciskurkdijian: "Maison Francis Kurkdjian",
-    latafa: "Lattafa",
-    killian: "Kilian",
-    frankoliver: "Franck Olivier",
-    phlippplein: "Philipp Plein",
-    tedlapedus: "Ted Lapidus",
-    atyabalsheekh: "Atyab al Sheikh",
-    atyabalsheikh: "Atyab al Sheikh",
-  };
-
-  const brandCounts = new Map<string, number>();
-  const brandNames = new Map<string, string>();
-
-  for (const item of productCounts) {
-    const originalName = String(item._id ?? "").trim();
-    if (!originalName || ["unknown", "uncategorized"].includes(originalName.toLowerCase())) continue;
-
-    const correctedName = brandCorrections[normalizeBrand(originalName)] ?? originalName;
-    const key = normalizeBrand(correctedName);
-
-    brandNames.set(key, correctedName);
-    brandCounts.set(key, (brandCounts.get(key) ?? 0) + item.count);
-  }
-
-  const brands = Array.from(brandCounts, ([key, count]) => ({
-    name: brandNames.get(key)!,
-    count,
-  })).sort((a, b) => a.name.localeCompare(b.name));
-
+  const brands = productCounts
+    .map((item) => ({
+      name: String(item._id ?? "").trim(),
+      count: item.count,
+    }))
+    .filter((brand) =>
+      brand.name && !["unknown", "uncategorized"].includes(brand.name.toLowerCase())
+    )
+    .sort((a, b) => a.name.localeCompare(b.name));
   const imageFiles = fs.readdirSync(path.join(process.cwd(), "public", "images"));
   const logoAliases: Record<string, string> = {
-    ahmadalmaghribi: "Ahmed al Maghribi.jpg",
-    alhermain: "Al Haramain.jpg",
-    christiandior: "Dior.jpg",
-    diptyque: "Diptqyue.jpg",
-    guerlian: "Guerlain.jpg",
-    killian: "Kilian.jpg",
-    latafa: "Lattafa.jpg",
-    maisonfranciskurkdijian: "Maison Francis Kurkdjian.jpg",
-    marcantoinebarrois: "Marc Antoine Barrois.jpg",
-    mercedez: "Mercedes Benz.jpg",
-    narsicorodriguez: "Narciso Rodriguez.jpg",
-    pacorabanne: "Rabanne.jpg",
-    parfumdemarly: "Parums de Marly.jpg",
-    thespritofdubai: "The Spirit of Dubai.jpg",
-    thierrymugler: "Mugler.jpg",
-    victouriassacrett: "Victoria's Secret.jpg",
+    ahmedalmaghribi: "Ahmed al Maghribi.jpg",
+    alharamainperfumes: "Al Haramain.jpg",
+    dior: "Dior.jpg",
+    guerlain: "Guerlain.jpg",
+    kilian: "Kilian.jpg",
+    lattafapefumes: "Lattafa.jpg",
+    lattafaperfumes: "Lattafa.jpg",
+    maisonfranciskurkdjianmfk: "Maison Francis Kurkdjian.jpg",
+    marcantoinebarroismab: "Marc Antoine Barrois.jpg",
+    mugler: "Mugler.jpg",
+    narcisorodriguez: "Narciso Rodriguez.jpg",
+    parfumsdemarlypdm: "Parums de Marly.jpg",
+    rabanne: "Rabanne.jpg",
+    victoriassecret: "Victoria's Secret.jpg",
   };
 
   const findBrandLogo = (name: string) => {
