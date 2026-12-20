@@ -604,7 +604,7 @@ return (
               Experience and sample <strong className="font-semibold text-white">2000+ authentic perfume oils</strong> and pure attars in person at <strong className="font-semibold text-white">The Modern Perfumes</strong> in Sadiqabad, Rawalpindi.
             </p>
             <p className="mt-[14px] flex flex-wrap items-center gap-x-2 text-xs leading-5 text-gray-300">
-              <span className="text-[#D8A73B]">•</span>{"  "}Open Mon–Sat (11:00 AM – 9:00 PM){"  "} <span className="text-[#D8A73B]">•</span> Bottle Gali, Saddar
+              <span className="text-[#D8A73B]">•</span>{"  "}Open Mon–Sat (11:00 AM – 9:00 PM){"  "} <span className="text-[#D8A73B]">•</span> The Modern Perfumes Rawalpindi
             </p>
 
             <div className="mt-7 space-y-4 text-sm text-white">
