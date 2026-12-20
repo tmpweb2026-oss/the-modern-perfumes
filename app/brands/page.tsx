@@ -1,5 +1,4 @@
-﻿import Link from "next/link";
-import { BRANDS } from "@/lib/brands";
+import Link from "next/link";
 import { connection } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Product from "@/lib/models/Product";
@@ -36,15 +35,48 @@ export default async function BrandsPage() {
     },
   ]);
 
-  const brandCounts = new Map<string, number>();
-  for (const item of productCounts) {
-    const key = String(item._id ?? "").trim().toLowerCase();
-    if (key) brandCounts.set(key, item.count);
-  }
-  const imageFiles = fs.readdirSync(path.join(process.cwd(), "public", "images"));
   const normalizeBrand = (value: string) =>
     value.toLowerCase().replace(/[^a-z0-9]/g, "");
 
+  const brandCorrections: Record<string, string> = {
+    alhermain: "Al Haramain",
+    guerlian: "Guerlain",
+    davidbackham: "David Beckham",
+    geofferybeene: "Geoffrey Beene",
+    mercedez: "Mercedes-Benz",
+    narsicorodriguez: "Narciso Rodriguez",
+    thespritofdubai: "The Spirit of Dubai",
+    victouriassacrett: "Victoria's Secret",
+    maisonfranciskurkdijian: "Maison Francis Kurkdjian",
+    latafa: "Lattafa",
+    killian: "Kilian",
+    frankoliver: "Franck Olivier",
+    phlippplein: "Philipp Plein",
+    tedlapedus: "Ted Lapidus",
+    atyabalsheekh: "Atyab al Sheikh",
+    atyabalsheikh: "Atyab al Sheikh",
+  };
+
+  const brandCounts = new Map<string, number>();
+  const brandNames = new Map<string, string>();
+
+  for (const item of productCounts) {
+    const originalName = String(item._id ?? "").trim();
+    if (!originalName || ["unknown", "uncategorized"].includes(originalName.toLowerCase())) continue;
+
+    const correctedName = brandCorrections[normalizeBrand(originalName)] ?? originalName;
+    const key = normalizeBrand(correctedName);
+
+    brandNames.set(key, correctedName);
+    brandCounts.set(key, (brandCounts.get(key) ?? 0) + item.count);
+  }
+
+  const brands = Array.from(brandCounts, ([key, count]) => ({
+    name: brandNames.get(key)!,
+    count,
+  })).sort((a, b) => a.name.localeCompare(b.name));
+
+  const imageFiles = fs.readdirSync(path.join(process.cwd(), "public", "images"));
   const logoAliases: Record<string, string> = {
     ahmadalmaghribi: "Ahmed al Maghribi.jpg",
     alhermain: "Al Haramain.jpg",
@@ -108,11 +140,11 @@ export default async function BrandsPage() {
 
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-          {BRANDS.filter((brand) => brand.name !== "Uncategorized").map((brand) => (
+          {brands.map((brand) => (
             <Link
               key={brand.name}
               href={`/brands/${encodeURIComponent(brand.name)}`}
-              aria-label={`Shop ${brand.name}, ${brandCounts.get(brand.name.trim().toLowerCase()) ?? 0} fragrances`}
+              aria-label={`Shop ${brand.name}, ${brand.count} fragrances`}
               className="group flex min-h-[305px] flex-col overflow-hidden rounded-xl border border-black bg-white p-3 transition-colors duration-300 hover:border-transparent hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:p-4"
             >
               <div className="flex h-[136px] shrink-0 items-center justify-center rounded-md border border-gray-200 bg-[#F8F9FA]">
@@ -124,9 +156,9 @@ export default async function BrandsPage() {
                       className="h-full w-full object-contain"
                     />
                   ) : (
-                    <span className="break-words text-[10px] font-extrabold leading-tight text-[#071B3A]">
-                      {brand.name}
-                    </span>
+                    <span className="px-1 text-center text-[11px] font-bold leading-tight tracking-wide text-[#071B3A]">
+  {brand.name.length > 12 ? brand.name.split(/\s+/).filter((word) => !["al", "the", "of", "and", "de", "la"].includes(word.toLowerCase())).map((word) => word[0]).join("").toUpperCase() : brand.name.toUpperCase()}
+</span>
                   )}
                 </div>
               </div>
@@ -142,7 +174,7 @@ export default async function BrandsPage() {
 
               <div className="flex items-center justify-between gap-2 border-t border-gray-200 px-1 pt-3">
                 <span className="inline-flex items-center rounded-full border border-gray-200 bg-gray-100 px-2.5 py-1 text-[9px] font-medium text-gray-500 sm:text-[10px]">
-                  {brandCounts.get(brand.name.trim().toLowerCase()) ?? 0} Fragrances
+                  {brand.count} Fragrances
                 </span>
                 <span className="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wider text-[#071B3A] transition-colors duration-300 group-hover:text-[#D8A73B] sm:text-[10px]">
                   Explore <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
