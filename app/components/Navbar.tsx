@@ -95,59 +95,44 @@ export default function Navbar() {
   useEffect(() => {
     if (!searchOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [searchOpen]);
-
-  useEffect(() => {
-    if (!searchOpen) return;
+    const term = searchQuery.trim();
 
     let cancelled = false;
+    const controller = new AbortController();
 
-    async function loadProducts() {
+    const timeout = setTimeout(async () => {
       setSearchLoading(true);
+
       try {
-        const response = await fetch("/api/products");
+        const response = await fetch(
+          `/api/search-products?search=${encodeURIComponent(term)}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) throw new Error("Search request failed");
+
         const data = await response.json();
 
         if (!cancelled) {
-          setSearchProducts(
-            Array.isArray(data.products) ? data.products : []
-          );
+          setSearchProducts(Array.isArray(data.products) ? data.products : []);
         }
       } catch (error) {
-        console.error("Search products error:", error);
-        if (!cancelled) setSearchProducts([]);
+        if (!cancelled && (error as Error).name !== "AbortError") {
+          console.error("Search products error:", error);
+          setSearchProducts([]);
+        }
       } finally {
         if (!cancelled) setSearchLoading(false);
       }
-    }
-
-    loadProducts();
+    }, 300);
 
     return () => {
       cancelled = true;
+      clearTimeout(timeout);
+      controller.abort();
     };
-  }, [searchOpen]);
-
-  const filteredSearchProducts = searchProducts.filter((product) => {
-    const term = searchQuery.trim().toLowerCase();
-    if (!term) return true;
-
-    return [
-      product.name,
-      product.brand,
-      product.productCode,
-      product.manufacturer,
-      product.category,
-      product.type,
-    ].some((value) => (value || "").toLowerCase().includes(term));
-  });
-
+  }, [searchOpen, searchQuery]);
+  const filteredSearchProducts = searchProducts;
   // Hide main website navbar on all admin pages
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     return null;
