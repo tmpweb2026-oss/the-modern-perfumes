@@ -19,6 +19,8 @@ type Product = {
     stock?: number;
   }[];
   brand: string;
+  bestSeller?: boolean;
+  newArrival?: boolean;
   category: string;
 };
 

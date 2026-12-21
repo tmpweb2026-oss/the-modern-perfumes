@@ -307,11 +307,13 @@ export async function POST(request: Request) {
 
     const featured = body.featured ?? false;
     const bestSeller = body.bestSeller ?? false;
+    const newArrival = body.newArrival ?? false;
     const active = body.active ?? true;
 
     if (
       typeof featured !== "boolean" ||
       typeof bestSeller !== "boolean" ||
+      typeof newArrival !== "boolean" ||
       typeof active !== "boolean"
     ) {
       return NextResponse.json(
@@ -407,6 +409,7 @@ export async function POST(request: Request) {
       stock: sizes.reduce((total, item) => total + item.stock, 0),
       featured,
       bestSeller,
+      newArrival,
       active,
     });
 

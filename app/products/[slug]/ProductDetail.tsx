@@ -24,6 +24,8 @@ type RelatedProduct = {
   sizes?: ProductSize[];
   brand?: string;
   category?: string;
+  bestSeller?: boolean;
+  newArrival?: boolean;
 };
 
 type ProductData = {

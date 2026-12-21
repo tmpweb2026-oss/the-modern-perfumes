@@ -342,6 +342,7 @@ export async function POST(request: Request) {
           ),
           featured: false,
           bestSeller: false,
+          newArrival: false,
           active: true,
         });
 

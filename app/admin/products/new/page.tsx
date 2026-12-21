@@ -138,6 +138,7 @@ export default function AddProductPage() {
           genderOther: "",
     featured: false,
     bestSeller: false,
+    newArrival: false,
     active: true,
   });
 
@@ -379,6 +380,7 @@ export default function AddProductPage() {
           images: [],
           featured: form.featured,
           bestSeller: form.bestSeller,
+          newArrival: form.newArrival,
           active: form.active,
           status: targetStatus,
         }),
@@ -414,6 +416,7 @@ export default function AddProductPage() {
           genderOther: "",
           featured: false,
           bestSeller: false,
+    newArrival: false,
           active: true,
         });
 
@@ -834,6 +837,11 @@ export default function AddProductPage() {
                   key: "bestSeller",
                   title: "Best Seller",
                   description: "Mark this product as a best seller.",
+                },
+                {
+                  key: "newArrival",
+                  title: "New Arrival",
+                  description: "Show this product in New Arrivals.",
                 },
               ].map((item) => (
                 <label

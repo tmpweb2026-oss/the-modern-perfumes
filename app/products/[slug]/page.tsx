@@ -33,7 +33,7 @@ export default async function ProductPage({ params }: Props) {
     $or: [{ status: "published" }, { status: { $exists: false } }],
     ...(product.category ? { category: product.category } : product.brand ? { brand: product.brand } : {}),
   })
-    .select("name slug price compareAtPrice images sizes brand category")
+    .select("name slug price compareAtPrice images sizes brand category bestSeller newArrival")
     .limit(4)
     .lean();
 

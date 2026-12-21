@@ -235,6 +235,11 @@ export async function PUT(
         ? body.bestSeller
         : existingProduct.bestSeller;
 
+    const newArrival =
+      typeof body.newArrival === "boolean"
+        ? body.newArrival
+        : existingProduct.newArrival;
+
     const active =
       typeof body.active === "boolean"
         ? body.active
@@ -453,6 +458,7 @@ export async function PUT(
     if (
       typeof featured !== "boolean" ||
       typeof bestSeller !== "boolean" ||
+      typeof newArrival !== "boolean" ||
       typeof active !== "boolean"
     ) {
       return NextResponse.json(
@@ -528,6 +534,7 @@ export async function PUT(
         ),
         featured,
         bestSeller,
+        newArrival,
         active,
       },
       {

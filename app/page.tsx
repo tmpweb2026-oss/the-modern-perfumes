@@ -39,7 +39,8 @@ type HomeProduct = {
   category: string;
   featured: boolean;
   bestSeller: boolean;
-};
+
+  newArrival: boolean;};
 
 const CATEGORY_COLLECTIONS = [
   {
@@ -146,7 +147,7 @@ async function HomeContent() {
       ],
     };
 
-    const fields = "_id name slug price compareAtPrice images sizes brand manufacturer category featured bestSeller";
+    const fields = "_id name slug price compareAtPrice images sizes brand manufacturer category featured bestSeller newArrival";
 
     const [
       rawFeatured,
@@ -205,7 +206,8 @@ async function HomeContent() {
       category: product.category || "",
       featured: product.featured || false,
       bestSeller: product.bestSeller || false,
-    });
+    
+      newArrival: product.newArrival || false,});
 
     featuredProducts = rawFeatured.map(mapProduct);
     bestSellers = rawBestSellers.map(mapProduct);

@@ -19,16 +19,15 @@ type Product = {
   sizes?: ProductSize[];
   brand?: string;
   category?: string;
+  bestSeller?: boolean;
+  newArrival?: boolean;
   rating?: number;
   reviewCount?: number;
 };
 
-export default function HomeProductCard({
-  product,
-}: {
-  product: Product;
-}) {
+export default function HomeProductCard({ product }: { product: Product }) {
   const selectedSize = product.sizes?.[0];
+  const badge = product.bestSeller ? "BEST SELLER" : product.newArrival ? "NEW ARRIVAL" : null;
 
   const image =
     selectedSize?.image ||
@@ -63,8 +62,14 @@ export default function HomeProductCard({
           className="block h-full w-full object-contain transition-transform duration-500 ease-out hover:scale-[1.05]"
         />
 
+        {badge && (
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-[#B98B25] px-2.5 py-[4.5px] text-[9px] font-semibold uppercase tracking-[0.7px] text-white shadow-sm">
+            {badge}
+          </span>
+        )}
+
         {isOnSale && (
-          <span className="absolute left-3 top-3 rounded-sm bg-[#071B3A] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className={`absolute top-3 rounded-sm bg-[#071B3A] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white ${badge ? "right-3" : "left-3"}`}>
             Sale
           </span>
         )}
@@ -137,7 +142,7 @@ export default function HomeProductCard({
 
         {/* SELECT BUTTON */}
         <span
-          className="mt-1.5 flex h-[32px] w-full items-center justify-center rounded-sm border border-[#071B3A] bg-transparent px-3 text-[10px] font-bold uppercase tracking-[1.2px] text-[#071B3A] transition-all duration-300 hover:bg-[#071B3A] hover:text-white group-hover:bg-[#071B3A] group-hover:text-white"
+          className="mt-1.5 flex h-[32px] w-full items-center justify-center rounded-sm border border-[#071B3A] bg-transparent px-3 text-[10px] font-semibold uppercase tracking-[1.2px] text-[#071B3A] transition-all duration-300 hover:bg-[#071B3A] hover:text-white group-hover:bg-[#071B3A] group-hover:text-white"
         >
           SELECT OPTIONS
         </span>

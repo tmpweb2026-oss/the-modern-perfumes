@@ -53,7 +53,7 @@ export default async function FrenchDesignerImpressionsPage() {
     <CategoryListing
       products={products}
       categoryTitle="French Designer Impressions"
-      description="Explore our comprehensive wholesale collection of concentrated French designer impression perfume oils. Compounded by premier European fragrance houses including Givaudan, Seluz, and Firmenich, these uncut oils offer high-projection Extrait de Parfum blending bases for perfume artisans and boutique fragrance brands across Pakistan."
+      description="Explore our comprehensive wholesale collection of concentrated French designer impression perfume oils. Compounded using premium ingredients from leading European Fragrance Manufacturers, including Charabot, Expressions Parfumees, Parfex, Only Fragrances, Kaawa, Iberchem, and Al Khaleej Perfumes, these uncut oils offer high-projection Extrait de Parfum blending bases for perfume artisans and boutique fragrance brands across Pakistan."
     />
   );
 }

@@ -65,6 +65,8 @@ type SearchProduct = {
   }[];
   brand?: string;
   category?: string;
+  bestSeller?: boolean;
+  newArrival?: boolean;
   rating?: number;
   reviewCount?: number;
   productCode?: string;

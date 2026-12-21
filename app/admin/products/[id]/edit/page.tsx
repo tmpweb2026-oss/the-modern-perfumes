@@ -153,6 +153,7 @@ type Product = {
   stock?: number;
   featured?: boolean;
   bestSeller?: boolean;
+  newArrival?: boolean;
   active?: boolean;
 };
 
@@ -181,6 +182,7 @@ export default function EditProductPage() {
     images: [] as string[],
     featured: false,
     bestSeller: false,
+    newArrival: false,
     active: true,
   });
 
@@ -260,6 +262,7 @@ export default function EditProductPage() {
           images: product.images || [],
           featured: product.featured ?? false,
           bestSeller: product.bestSeller ?? false,
+          newArrival: product.newArrival ?? false,
           active: product.active ?? true,
         });
 
@@ -490,6 +493,7 @@ export default function EditProductPage() {
           images: form.images,
           featured: form.featured,
           bestSeller: form.bestSeller,
+          newArrival: form.newArrival,
           active: form.active,
         }),
       });
@@ -965,6 +969,11 @@ export default function EditProductPage() {
                   key: "bestSeller",
                   title: "Best Seller",
                   description: "Mark this as a best seller.",
+                },
+                {
+                  key: "newArrival",
+                  title: "New Arrival",
+                  description: "Show this product in New Arrivals.",
                 },
               ].map((item) => (
                 <label

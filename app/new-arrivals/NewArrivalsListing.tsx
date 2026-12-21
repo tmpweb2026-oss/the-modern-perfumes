@@ -21,7 +21,9 @@ type Product = {
   }[];
   brand: string;
   category: string;
-};
+
+  bestSeller?: boolean;
+  newArrival?: boolean;};
 
 const CATEGORIES = [
   "French Designer Impressions",

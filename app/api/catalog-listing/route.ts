@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Product from "@/lib/models/Product";
 
@@ -106,7 +106,7 @@ export async function GET(request: NextRequest) {
 
         Product.find(filter)
           .select(
-            "_id name slug price compareAtPrice images sizes brand manufacturer category productCode gender type createdAt"
+            "_id name slug price compareAtPrice images sizes brand manufacturer category productCode gender type createdAt bestSeller newArrival"
           )
           .sort(sort)
           .skip((page - 1) * PAGE_SIZE)
@@ -138,6 +138,8 @@ export async function GET(request: NextRequest) {
       productCode: product.productCode || "",
       gender: product.gender || "unisex",
       type: product.type || "",
+      bestSeller: product.bestSeller || false,
+      newArrival: product.newArrival || false,
     }));
 
     return NextResponse.json({
