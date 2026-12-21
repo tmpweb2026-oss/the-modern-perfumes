@@ -21,13 +21,15 @@ type Product = {
   category?: string;
   bestSeller?: boolean;
   newArrival?: boolean;
+  createdAt?: string | Date;
   rating?: number;
   reviewCount?: number;
 };
 
 export default function HomeProductCard({ product }: { product: Product }) {
   const selectedSize = product.sizes?.[0];
-  const badge = product.bestSeller ? "BEST SELLER" : product.newArrival ? "NEW ARRIVAL" : null;
+  const isNewArrival = !!product.createdAt && Date.now() - new Date(product.createdAt).getTime() < 7 * 24 * 60 * 60 * 1000;
+  const badge = product.bestSeller ? "BEST SELLER" : isNewArrival ? "NEW ARRIVAL" : null;
 
   const image =
     selectedSize?.image ||

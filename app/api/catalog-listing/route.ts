@@ -140,6 +140,7 @@ export async function GET(request: NextRequest) {
       type: product.type || "",
       bestSeller: product.bestSeller || false,
       newArrival: product.newArrival || false,
+      createdAt: product.createdAt,
     }));
 
     return NextResponse.json({

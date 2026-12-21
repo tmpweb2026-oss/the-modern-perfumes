@@ -23,7 +23,8 @@ type Product = {
   category: string;
 
   bestSeller?: boolean;
-  newArrival?: boolean;};
+  newArrival?: boolean;
+  createdAt?: string;};
 
 const CATEGORIES = [
   "French Designer Impressions",

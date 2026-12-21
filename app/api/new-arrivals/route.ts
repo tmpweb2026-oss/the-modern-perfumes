@@ -23,7 +23,6 @@ export async function GET(request: Request) {
 
     const filter: Record<string, any> = {
       active: true,
-      newArrival: true,
       $or: [
         { status: "published" },
         { status: { $exists: false } },
@@ -68,7 +67,6 @@ export async function GET(request: Request) {
 
     const baseFilter = {
       active: true,
-      newArrival: true,
       $or: [
         { status: "published" },
         { status: { $exists: false } },
@@ -79,7 +77,7 @@ export async function GET(request: Request) {
       await Promise.all([
         Product.find(filter)
           .select(
-            "name slug price compareAtPrice images sizes brand category productCode newArrival"
+            "name slug price compareAtPrice images sizes brand category productCode createdAt"
           )
           .sort(sortOption)
           .skip((page - 1) * PAGE_SIZE)
@@ -118,7 +116,7 @@ export async function GET(request: Request) {
       brand: product.brand || "",
       category: product.category || "",
       productCode: product.productCode || "",
-      newArrival: product.newArrival || false,
+      createdAt: product.createdAt,
     }));
 
     const brands = rawBrands
