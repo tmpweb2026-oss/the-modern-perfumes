@@ -1,8 +1,9 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/mongodb";
 import Order from "@/lib/models/Order";
 import Product from "@/lib/models/Product";
+import { sendOrderNotification } from "@/lib/email";
 
 
 type SubmittedItem = {
@@ -198,6 +199,35 @@ export async function POST(request: NextRequest) {
       notes,
     });
 
+    try {
+      await sendOrderNotification({
+        orderNumber: order.orderNumber,
+        customer: {
+          name: order.customer.name,
+          email: order.customer.email,
+          phone: order.customer.phone,
+        },
+        items: orderItems.map((item) => ({
+          name: item.name,
+          size: item.size,
+          quantity: item.quantity,
+          price: item.price,
+          subtotal: item.subtotal,
+        })),
+        shippingAddress: {
+          address: order.shippingAddress.address,
+          city: order.shippingAddress.city,
+          province: order.shippingAddress.province,
+          postalCode: order.shippingAddress.postalCode,
+          country: order.shippingAddress.country,
+        },
+        subtotal: order.subtotal,
+        shippingFee: order.shippingFee,
+        total: order.total,
+      });
+    } catch (emailError) {
+      console.error("Order notification email failed:", emailError);
+    }
     return NextResponse.json(
       {
         success: true,
